@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -99,7 +100,13 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public Page<ProductResponse> searchAdmin(String keyword, Pageable pageable) {
-        return productRepository.searchAdmin(keyword, pageable).map(this::toResponse);
+        if (!StringUtils.hasText(keyword)) {
+            return productRepository.findAll(pageable)
+                    .map(this::toResponse);
+        }
+
+        return productRepository.searchAdmin(keyword.trim(), pageable)
+                .map(this::toResponse);
     }
 
     @Transactional

@@ -28,9 +28,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     // Admin listing: all statuses, optional keyword filter (matches name or style code)
     @Query("""
-            SELECT p FROM Product p
-            WHERE (:keyword IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                   OR LOWER(p.styleCode) LIKE LOWER(CONCAT('%', :keyword, '%')))
-            """)
-    Page<Product> searchAdmin(@Param("keyword") String keyword, Pageable pageable);
+        SELECT p
+        FROM Product p
+        WHERE LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+           OR LOWER(p.styleCode) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        """)
+    Page<Product> searchAdmin(String keyword, Pageable pageable);
 }
